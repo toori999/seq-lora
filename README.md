@@ -2,6 +2,9 @@
 
 Official implementation of **Seq-LoRA** (NeurIPS 2026).
 
+**Boming Chen, Xiaojing Wang** · Department of Statistics, University of Connecticut
+
+[NeurIPS 2026 page](https://neurips.cc/virtual/2026/poster/153872) · [Poster](https://neurips.cc/media/PosterPDFs/NeurIPS%202026/153872.png) · [Citation](#citation)
 
 <p align="center">
   <img src="assets/seq_lora_overview.png" width="100%" alt="Seq-LoRA overview: slice-wise quadratic surrogates, shared LoRA-A subspace projection, pseudo-observations with Kalman filtering, and posterior sampling for Bayesian prediction">
@@ -261,9 +264,10 @@ for how to train them and for the BLoB / TFB rows.
 
 ID: held-out ScienceQA grades 2–11 test split. OOD: ScienceQA Grade 12,
 OpenBookQA, ARC-Challenge, MMLU high-school (MMLU-H) and college (MMLU-C)
-science, and GPQA. Mean ± standard deviation over five seeds (Base† is
-deterministic). Best and second-best non-reference results are in **bold** and
-<ins>underlined</ins>.
+science, and GPQA. Mean ± standard deviation over five seeds. Base† is the
+frozen backbone without fine-tuning: a deterministic reference row that is
+excluded from the ranking. Best and second-best results among the fine-tuned
+methods are in **bold** and <ins>underlined</ins>.
 
 **ACC ↑** (%)
 
@@ -307,9 +311,10 @@ deterministic). Best and second-best non-reference results are in **bold** and
 | C-LoRA | 0.15 ± 0.00 | 0.26 ± 0.02 | 0.41 ± 0.02 | 0.28 ± 0.01 | 0.61 ± 0.01 | 0.80 ± 0.02 | 1.58 ± 0.01 |
 | **Seq-LoRA** | 0.14 ± 0.00 | <ins>0.24 ± 0.01</ins> | **0.35 ± 0.01** | **0.24 ± 0.00** | **0.53 ± 0.01** | **0.74 ± 0.02** | **1.52 ± 0.02** |
 
-Seq-LoRA attains the best NLL on five of the six OOD targets and the best ECE on
-four, reducing MAP's NLL/ECE on ARC-Challenge, MMLU-C, and GPQA from
-0.43/6.93, 1.09/15.97, and 2.01/34.13 to 0.24/1.47, 0.74/6.43, and 1.52/20.73.
+Among fine-tuned methods, Seq-LoRA attains the best NLL on five of the six OOD
+targets and the best ECE on four. It reduces MAP's NLL/ECE on ARC-Challenge,
+MMLU-C, and GPQA from 0.43/6.93, 1.09/15.97, and 2.01/34.13 to 0.24/1.47,
+0.74/6.43, and 1.52/20.73.
 
 ## Implementation notes
 
@@ -344,6 +349,19 @@ own license (see the `LICENSE` file in the corresponding directory):
 We thank the authors of these projects, as well as of ASDL, Hugging Face
 Transformers, and PEFT.
 
+## Citation
+
+If you use this code or build on Seq-LoRA, please cite:
+
+```bibtex
+@inproceedings{chen2026seqlora,
+  title     = {Seq-Lo{RA}: Sequential Bayesian Low-Rank Adaptation for Large Language Models},
+  author    = {Chen, Boming and Wang, Xiaojing},
+  booktitle = {The Fortieth Annual Conference on Neural Information Processing Systems},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=I7N01JSe99}
+}
+```
 
 ## License
 
